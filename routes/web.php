@@ -19,7 +19,10 @@ Route::post('/iniciar-sesion', UserLoginController::class)
     ->middleware('throttle:5,1')
     ->name('account.login');
 Route::middleware('auth:web')->group(function (): void {
-    Route::get('/mi-id-card', [UserAccountController::class, 'card'])->name('account.card');
+    Route::get('/perfil', [UserAccountController::class, 'card'])->name('account.card');
+    Route::patch('/perfil/datos', [UserAccountController::class, 'updateProfile'])->name('account.profile.update');
+    Route::post('/perfil/avatar', [UserAccountController::class, 'updateAvatar'])->name('account.avatar.update');
+    Route::patch('/perfil/seguridad', [UserAccountController::class, 'updatePassword'])->name('account.password.update');
     Route::post('/cerrar-sesion', [UserAccountController::class, 'destroy'])->name('account.logout');
 });
 

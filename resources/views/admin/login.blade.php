@@ -20,9 +20,9 @@
             @error('login')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
             <form class="account-form" action="{{ route('admin.login.store') }}" method="POST">
                 @csrf
-                <label for="admin-username">Usuario</label>
-                <input id="admin-username" name="username" type="text" maxlength="100" value="{{ old('username') }}" autocomplete="username" required autofocus>
-                @error('username')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
+                <label for="admin-email">Correo electrónico</label>
+                <input id="admin-email" name="email" type="email" maxlength="150" value="{{ old('email') }}" autocomplete="email" required autofocus>
+                @error('email')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
                 <label for="admin-password">Contraseña</label>
                 <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
                 @error('password')<p class="auth-error" role="alert">{{ $message }}</p>@enderror

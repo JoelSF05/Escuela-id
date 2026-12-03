@@ -174,7 +174,7 @@ class ExampleTest extends TestCase
             ->assertSee('data-auth-open="register"', false)
             ->assertSee('Panel de administración')
             ->assertSee('class="button button-primary footer-admin-link"', false)
-            ->assertSee('name="birth_date"', false);
+            ->assertSee('name="participacion"', false);
 
         $content = (string) $response->getContent();
 

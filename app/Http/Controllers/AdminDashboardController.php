@@ -12,7 +12,8 @@ class AdminDashboardController extends Controller
     public function index(): View
     {
         return view('admin.dashboard', [
-            'users' => User::orderByRaw("CASE status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END")
+            'users' => User::where('rol', 'usuario')
+                ->orderByRaw("CASE status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END")
                 ->orderByDesc('created_at')
                 ->get(),
         ]);

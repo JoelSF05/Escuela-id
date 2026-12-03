@@ -21,14 +21,18 @@ class AdminLoginController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'string', 'email', 'max:150'],
             'password' => ['required', 'string', 'max:255'],
         ]);
 
-        if (! Auth::guard('admin')->attempt($credentials)) {
+        if (! Auth::guard('admin')->attempt([
+            'email' => $credentials['email'],
+            'password' => $credentials['password'],
+            'rol' => 'admin',
+        ])) {
             return back()
-                ->withErrors(['login' => 'El usuario o la contraseña no son correctos.'])
-                ->onlyInput('username');
+                ->withErrors(['login' => 'El correo o la contraseña no son correctos.'])
+                ->onlyInput('email');
         }
 
         $request->session()->regenerate();

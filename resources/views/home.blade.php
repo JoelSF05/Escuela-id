@@ -32,7 +32,10 @@
             </nav>
             <div class="nav-actions">
                 @if (auth('web')->check())
-                    <button class="button button-small nav-id-card-button" type="button" data-id-card-open><span aria-hidden="true">▣</span> Mi ID Card</button>
+                    @if (auth('web')->user()->rol === 'admin')
+                        <a class="button button-primary button-small" href="{{ route('admin.dashboard') }}">Panel de administración</a>
+                    @endif
+                    <a class="button button-small nav-id-card-button" href="{{ route('account.card') }}"><span aria-hidden="true">▣</span> Ver mi perfil</a>
                     <form action="{{ route('account.logout') }}" method="POST">
                         @csrf
                         <button class="button button-small nav-logout-button" type="submit">Salir <span aria-hidden="true">↗</span></button>
@@ -56,7 +59,10 @@
             <a class="button button-outline button-small" href="{{ route('home') }}#webinars">Webinars</a>
             <button class="button button-outline button-small" type="button" disabled>Ser instructor</button>
             @if (auth('web')->check())
-                <button class="button button-small nav-id-card-button" type="button" data-id-card-open><span aria-hidden="true">▣</span> Mi ID Card</button>
+                @if (auth('web')->user()->rol === 'admin')
+                    <a class="button button-primary button-small" href="{{ route('admin.dashboard') }}">Panel de administración</a>
+                @endif
+                <a class="button button-small nav-id-card-button" href="{{ route('account.card') }}"><span aria-hidden="true">▣</span> Ver mi perfil</a>
                 <form action="{{ route('account.logout') }}" method="POST">
                     @csrf
                     <button class="button button-small nav-logout-button" type="submit">Cerrar sesión</button>
@@ -184,9 +190,6 @@
                 <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('images/integridad-logo.png') }}" alt=""><span class="brand-name">Escuela de<br><strong>Liderazgo</strong></span></a>
                 <p>Aprendizaje para una ciudadanía informada y una democracia íntegra.</p>
                 <span class="footer-contact">hola@integridad.pe</span><span class="footer-contact">Lima, Perú</span>
-                @unless (auth('web')->check())
-                    <a class="button button-primary footer-admin-link" href="{{ route('admin.login') }}">Panel de administración <span aria-hidden="true">→</span></a>
-                @endunless
             </div>
             <div><h3>CATEGORÍAS</h3><a href="#talleres">Gobierno y políticas públicas</a><a href="#cursos">Derecho y ciencias políticas</a><a href="#cursos">Inteligencia artificial</a><a href="#cursos">Liderazgo y ciudadanía</a></div>
             <div><h3>ESPECIALIDADES</h3><a href="#cursos">Integridad pública</a><a href="#cursos">Ciudadanía democrática</a><a href="#cursos">Innovación responsable</a><a href="#webinars">Webinars y conversatorios</a></div>
@@ -259,8 +262,8 @@
             @csrf
             <input type="hidden" name="auth_mode" value="login">
             @error('login')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
-            <label for="auth-login-name">Nombre</label>
-            <input id="auth-login-name" name="name" type="text" maxlength="120" value="{{ old('login_name') }}" autocomplete="username" required>
+            <label for="auth-login-email">Correo electrónico</label>
+            <input id="auth-login-email" name="email" type="email" maxlength="150" value="{{ old('login_email') }}" autocomplete="email" required>
             <label for="auth-login-password">Contraseña</label>
             <input id="auth-login-password" name="password" type="password" autocomplete="current-password" required>
             <button class="button button-primary" type="submit">Ingresar</button>
@@ -268,61 +271,32 @@
         <form class="auth-form" data-auth-panel="register" action="{{ route('account.register') }}" method="POST" hidden>
             @csrf
             <input type="hidden" name="auth_mode" value="register">
-            @error('name')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
+            @error('nombres')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
+            @error('apellidos')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
+            @error('email')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
+            @error('celular')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
+            @error('participacion')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
             @error('password')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
-            @error('birth_date')<p class="auth-error" role="alert">{{ $message }}</p>@enderror
-            <label for="auth-register-name">Nombre para tu cuenta</label>
-            <input id="auth-register-name" name="name" type="text" maxlength="120" value="{{ old('name') }}" autocomplete="name" required>
+            <label for="auth-register-nombres">Nombres</label>
+            <input id="auth-register-nombres" name="nombres" type="text" maxlength="100" value="{{ old('nombres') }}" autocomplete="given-name" required>
+            <label for="auth-register-apellidos">Apellidos</label>
+            <input id="auth-register-apellidos" name="apellidos" type="text" maxlength="100" value="{{ old('apellidos') }}" autocomplete="family-name" required>
+            <label for="auth-register-email">Correo electrónico</label>
+            <input id="auth-register-email" name="email" type="email" maxlength="150" value="{{ old('email') }}" autocomplete="email" required>
+            <label for="auth-register-celular">Celular</label>
+            <input id="auth-register-celular" name="celular" type="tel" maxlength="20" value="{{ old('celular') }}" autocomplete="tel" required>
+            <label for="auth-register-participacion">¿Cómo te gustaría participar en Integridad Democrática?</label>
+            <select id="auth-register-participacion" name="participacion" required>
+                <option value="" disabled {{ old('participacion') ? '' : 'selected' }}>Selecciona una opción</option>
+                <option value="Comunidad ID" {{ old('participacion') === 'Comunidad ID' ? 'selected' : '' }}>Comunidad ID</option>
+                <option value="Voluntariado" {{ old('participacion') === 'Voluntariado' ? 'selected' : '' }}>Voluntariado</option>
+            </select>
             <label for="auth-register-password">Contraseña (mínimo 10 caracteres)</label>
             <input id="auth-register-password" name="password" type="password" minlength="10" autocomplete="new-password" required>
-            <label for="auth-register-birth-date">Fecha de nacimiento</label>
-            <input id="auth-register-birth-date" name="birth_date" type="date" max="{{ now()->toDateString() }}" value="{{ old('birth_date') }}" required>
             <p class="auth-hint">Tu registro quedará pendiente hasta ser revisado por la administración.</p>
             <button class="button button-primary" type="submit">Enviar registro</button>
         </form>
     </dialog>
 
-    @if (auth('web')->check())
-        @php($currentUser = auth('web')->user())
-        <dialog class="id-card-dialog" aria-labelledby="id-card-dialog-title" data-id-card-auto-open="{{ session('show_id_card') ? 'true' : 'false' }}">
-            <div class="id-card-dialog-header">
-                <span class="section-kicker">TU CREDENCIAL DIGITAL</span>
-                <button class="video-close id-card-close" type="button" aria-label="Cerrar ID Card">×</button>
-            </div>
-            <section class="id-card" aria-label="ID Card de usuario">
-                <div class="id-card-accent"></div>
-                <div class="id-card-heading">
-                    <img src="{{ asset('images/integridad-logo.png') }}" alt="">
-                    <div>
-                        <span>ESCUELA DE LIDERAZGO</span>
-                        <strong>ID CARD · FORMACIÓN CIUDADANA</strong>
-                    </div>
-                    <span class="id-card-status">APROBADO</span>
-                </div>
-                <div class="id-card-main">
-                    <div class="id-card-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($currentUser->name, 0, 1)) }}</div>
-                    <div class="id-card-details">
-                        <span class="id-card-label">NOMBRE DEL PARTICIPANTE</span>
-                        <h2 id="id-card-dialog-title">{{ $currentUser->name }}</h2>
-                        <div class="id-card-data">
-                            <div>
-                                <span class="id-card-label">FECHA DE NACIMIENTO</span>
-                                <strong>{{ $currentUser->birth_date->format('d / m / Y') }}</strong>
-                            </div>
-                            <div>
-                                <span class="id-card-label">NÚMERO DE IDENTIFICACIÓN</span>
-                                <strong>EL-{{ str_pad((string) $currentUser->id, 6, '0', STR_PAD_LEFT) }}</strong>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="id-card-footer">
-                    <span>APRENDER PARA TRANSFORMAR</span>
-                    <span>Miembro aprobado</span>
-                </div>
-            </section>
-            <p class="id-card-note">Esta tarjeta identifica tu cuenta en la plataforma de Escuela de Liderazgo.</p>
-        </dialog>
-    @endif
 </body>
 </html>

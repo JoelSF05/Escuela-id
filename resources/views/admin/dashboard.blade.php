@@ -39,7 +39,9 @@
                         <thead>
                             <tr>
                                 <th>Nombre</th>
-                                <th>Nacimiento</th>
+                                <th>Correo</th>
+                                <th>Celular</th>
+                                <th>Participación</th>
                                 <th>Estado</th>
                                 <th>Revisión</th>
                             </tr>
@@ -48,7 +50,9 @@
                             @foreach ($users as $user)
                                 <tr>
                                     <td>{{ $user->name }}</td>
-                                    <td>{{ $user->birth_date->format('d/m/Y') }}</td>
+                                    <td>{{ $user->email }}</td>
+                                    <td>{{ $user->celular }}</td>
+                                    <td>{{ $user->participacion }}</td>
                                     <td><span class="account-status account-status-{{ $user->status }}">{{ $user->status === 'pending' ? 'Pendiente' : ($user->status === 'approved' ? 'Aprobado' : 'Rechazado') }}</span></td>
                                     <td>
                                         @if ($user->status === 'pending')

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Admin;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -15,18 +14,22 @@ class AccountWorkflowTest extends TestCase
     public function test_registration_creates_a_pending_user_and_confirms_review(): void
     {
         $response = $this->post(route('account.register'), [
-            'name' => 'Ana Pérez',
+            'nombres' => 'Ana',
+            'apellidos' => 'Pérez',
+            'email' => 'ana.perez@example.com',
+            'celular' => '999888777',
+            'participacion' => 'Estudiante',
             'password' => 'Segura-2026-Clave',
-            'birth_date' => '1998-06-14',
             'auth_mode' => 'register',
         ]);
 
         $response->assertRedirect(route('home'))
             ->assertSessionHas('registration_submitted', true);
 
-        $user = User::where('name', 'Ana Pérez')->firstOrFail();
+        $user = User::where('email', 'ana.perez@example.com')->firstOrFail();
 
         $this->assertSame('pending', $user->status);
+        $this->assertSame('usuario', $user->rol);
         $this->assertTrue(Hash::check('Segura-2026-Clave', $user->password));
         $this->assertNotSame('Segura-2026-Clave', $user->password);
 
@@ -38,14 +41,18 @@ class AccountWorkflowTest extends TestCase
     public function test_pending_user_cannot_log_in_before_approval(): void
     {
         User::create([
-            'name' => 'Ana Pérez',
+            'nombres' => 'Ana',
+            'apellidos' => 'Pérez',
+            'email' => 'ana.perez@example.com',
+            'celular' => '999888777',
+            'participacion' => 'Estudiante',
             'password' => 'Segura-2026-Clave',
-            'birth_date' => '1998-06-14',
+            'rol' => 'usuario',
             'status' => 'pending',
         ]);
 
         $this->post(route('account.login'), [
-            'name' => 'Ana Pérez',
+            'email' => 'ana.perez@example.com',
             'password' => 'Segura-2026-Clave',
             'auth_mode' => 'login',
         ])->assertRedirect()
@@ -57,16 +64,23 @@ class AccountWorkflowTest extends TestCase
     public function test_rejected_user_can_resubmit_registration_and_becomes_pending_again(): void
     {
         $user = User::create([
-            'name' => 'Ana Pérez',
+            'nombres' => 'Ana',
+            'apellidos' => 'Pérez',
+            'email' => 'ana.perez@example.com',
+            'celular' => '999888777',
+            'participacion' => 'Estudiante',
             'password' => 'Clave-Anterior-2026',
-            'birth_date' => '1998-06-14',
+            'rol' => 'usuario',
             'status' => 'rejected',
         ]);
 
         $this->post(route('account.register'), [
-            'name' => 'Ana Pérez',
+            'nombres' => 'Ana',
+            'apellidos' => 'Pérez',
+            'email' => 'ana.perez@example.com',
+            'celular' => '988777666',
+            'participacion' => 'Docente',
             'password' => 'Clave-Nueva-2026',
-            'birth_date' => '1999-08-20',
             'auth_mode' => 'register',
         ])->assertRedirect(route('home'))
             ->assertSessionHas('registration_submitted', true);
@@ -74,41 +88,58 @@ class AccountWorkflowTest extends TestCase
         $user->refresh();
 
         $this->assertSame('pending', $user->status);
-        $this->assertSame('1999-08-20', $user->birth_date->toDateString());
+        $this->assertSame('Docente', $user->participacion);
         $this->assertTrue(Hash::check('Clave-Nueva-2026', $user->password));
-        $this->assertSame(1, User::where('name', 'Ana Pérez')->count());
+        $this->assertSame(1, User::where('email', 'ana.perez@example.com')->count());
     }
 
     public function test_pending_user_cannot_register_a_duplicate_account(): void
     {
         User::create([
-            'name' => 'Ana Pérez',
+            'nombres' => 'Ana',
+            'apellidos' => 'Pérez',
+            'email' => 'ana.perez@example.com',
+            'celular' => '999888777',
+            'participacion' => 'Estudiante',
             'password' => 'Clave-Anterior-2026',
-            'birth_date' => '1998-06-14',
+            'rol' => 'usuario',
             'status' => 'pending',
         ]);
 
         $this->from(route('home'))->post(route('account.register'), [
-            'name' => 'Ana Pérez',
+            'nombres' => 'Ana',
+            'apellidos' => 'Pérez',
+            'email' => 'ana.perez@example.com',
+            'celular' => '999888777',
+            'participacion' => 'Estudiante',
             'password' => 'Clave-Nueva-2026',
-            'birth_date' => '1999-08-20',
             'auth_mode' => 'register',
         ])->assertRedirect(route('home'))
-            ->assertSessionHasErrors('name');
+            ->assertSessionHasErrors('email');
 
-        $this->assertSame(1, User::where('name', 'Ana Pérez')->count());
+        $this->assertSame(1, User::where('email', 'ana.perez@example.com')->count());
     }
 
     public function test_admin_can_approve_user_and_user_receives_an_id_card_after_login(): void
     {
-        $admin = Admin::create([
-            'username' => 'admin-pruebas',
+        $admin = User::create([
+            'nombres' => 'Admin',
+            'apellidos' => 'Pruebas',
+            'email' => 'admin@example.com',
+            'celular' => '900000000',
+            'participacion' => 'Administración',
             'password' => Hash::make('Segura-Admin-2026'),
+            'rol' => 'admin',
+            'status' => 'approved',
         ]);
         $user = User::create([
-            'name' => 'Ana Pérez',
+            'nombres' => 'Ana',
+            'apellidos' => 'Pérez',
+            'email' => 'ana.perez@example.com',
+            'celular' => '999888777',
+            'participacion' => 'Estudiante',
             'password' => 'Segura-2026-Clave',
-            'birth_date' => '1998-06-14',
+            'rol' => 'usuario',
             'status' => 'pending',
         ]);
 
@@ -116,7 +147,7 @@ class AccountWorkflowTest extends TestCase
             ->assertRedirect(route('admin.login'));
 
         $this->post(route('admin.login.store'), [
-            'username' => 'admin-pruebas',
+            'email' => 'admin@example.com',
             'password' => 'Segura-Admin-2026',
         ])->assertRedirect(route('admin.dashboard'));
 
@@ -129,7 +160,7 @@ class AccountWorkflowTest extends TestCase
             'status' => 'approved',
         ])->assertRedirect(route('admin.dashboard'));
 
-        $this->assertDatabaseHas('users', [
+        $this->assertDatabaseHas('usuarios', [
             'id' => $user->id,
             'status' => 'approved',
         ]);
@@ -137,7 +168,7 @@ class AccountWorkflowTest extends TestCase
         $this->post(route('admin.logout'));
 
         $this->post(route('account.login'), [
-            'name' => 'Ana Pérez',
+            'email' => 'ana.perez@example.com',
             'password' => 'Segura-2026-Clave',
         ])->assertRedirect(route('home'))
             ->assertSessionHas('show_id_card', true);
@@ -147,7 +178,7 @@ class AccountWorkflowTest extends TestCase
             ->assertSee('data-id-card-auto-open="true"', false)
             ->assertSee('EL-'.str_pad((string) $user->id, 6, '0', STR_PAD_LEFT))
             ->assertSee('Ana Pérez')
-            ->assertSee('14 / 06 / 1998')
+            ->assertSee('Estudiante')
             ->assertSee('data-id-card-open', false)
             ->assertSee('Mi ID Card')
             ->assertSee('Salir')
@@ -157,17 +188,23 @@ class AccountWorkflowTest extends TestCase
 
     public function test_admin_authentication_does_not_grant_user_account_access(): void
     {
-        Admin::create([
-            'username' => 'admin-pruebas',
+        $admin = User::create([
+            'nombres' => 'Admin',
+            'apellidos' => 'Pruebas',
+            'email' => 'admin@example.com',
+            'celular' => '900000000',
+            'participacion' => 'Administración',
             'password' => Hash::make('Segura-Admin-2026'),
+            'rol' => 'admin',
+            'status' => 'approved',
         ]);
 
         $this->post(route('admin.login.store'), [
-            'username' => 'admin-pruebas',
+            'email' => 'admin@example.com',
             'password' => 'Segura-Admin-2026',
         ])->assertRedirect(route('admin.dashboard'));
 
-        $this->assertAuthenticatedAs(Admin::firstOrFail(), 'admin');
+        $this->assertAuthenticatedAs($admin, 'admin');
         $this->get(route('account.card'))
             ->assertRedirect(route('home'));
     }
