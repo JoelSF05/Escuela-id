@@ -49,6 +49,50 @@ class ExampleTest extends TestCase
         $this->assertStringNotContainsString('S/.', $content);
     }
 
+    public function test_course_cards_offer_a_certificate_simulation_with_course_details(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('js-simulate-certificate', false)
+            ->assertSee('data-course-title="Democracia, ciudadanía y participación"', false)
+            ->assertSee('data-course-category="Derecho y ciencias políticas"', false)
+            ->assertSee('name="recipient"', false)
+            ->assertSee('name="reason"', false)
+            ->assertSee('Generar vista previa')
+            ->assertSee('Descargar certificado PDF')
+            ->assertSee('certificate-preview-frame', false)
+            ->assertSee('Esta es una simulación. El certificado no tiene validez oficial.');
+    }
+
+    public function test_certificate_simulation_downloads_a_pdf_for_a_valid_course(): void
+    {
+        $response = $this->postJson(route('certificates.simulation'), [
+            'recipient' => 'Ana Pérez',
+            'reason' => 'Por completar el curso.',
+            'course_title' => 'Democracia, ciudadanía y participación',
+        ]);
+
+        $response->assertOk()
+            ->assertHeader('content-type', 'application/pdf')
+            ->assertDownload('certificado-simulacion.pdf');
+
+        $pdf = $response->streamedContent();
+
+        $this->assertStringStartsWith('%PDF-', $pdf);
+        preg_match_all('~/Type\s*/Page\b~', $pdf, $pages);
+        $this->assertCount(1, $pages[0]);
+    }
+
+    public function test_certificate_simulation_rejects_courses_outside_the_catalogue(): void
+    {
+        $this->postJson(route('certificates.simulation'), [
+            'recipient' => 'Ana Pérez',
+            'reason' => 'Por completar el curso.',
+            'course_title' => 'Curso no disponible',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('course_title');
+    }
+
     public function test_search_filters_the_examples_without_a_database(): void
     {
         $this->get('/?q=integridad')

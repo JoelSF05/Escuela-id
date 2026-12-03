@@ -182,6 +182,9 @@ h1,h2,h3,p { margin-top: 0; }
 .membership-label { min-height: 34px; display: inline-flex; flex: 0 1 auto; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid rgba(145,198,232,.28); border-radius: 999px; color: #d7edfa; background: linear-gradient(120deg, rgba(27,108,168,.24), rgba(14,59,102,.46)); font-size: 11px; font-weight: 600; white-space: nowrap; }
 .membership-label:before { width: 17px; height: 17px; display: grid; flex: 0 0 17px; place-items: center; border-radius: 50%; color: white; background: linear-gradient(135deg, #286EA3, #0E3B66); content: "✓"; font-size: 10px; font-weight: 700; }
 .membership-label strong { color: white; font-weight: 800; letter-spacing: .04em; }
+.course-bottom { flex-wrap: wrap; }
+.course-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.course-actions .button { min-width: 0; padding-inline: 8px; font-size: 11px; }
 .empty-state { padding: 35px; border: 1px dashed #30374b; border-radius: 12px; color: #a6afbf; text-align: center; font-size: 13px; }
 
 .promo-section { position: relative; overflow: hidden; padding: 62px 0; background: radial-gradient(ellipse at 77% 55%, rgba(40,110,163,.48), transparent 38%), linear-gradient(106deg, #0E3B66, #1B6CA8 60%, #0E3B66); }
@@ -237,6 +240,34 @@ h1,h2,h3,p { margin-top: 0; }
 .video-frame { position: relative; padding-top: 56.25%; background: #05070b; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; color: #e5e9f2; text-align: center; font-size: 13px; }
+
+.certificate-dialog { width: min(680px, calc(100% - 32px)); max-height: min(90vh, 900px); padding: 0; overflow: auto; border: 1px solid #1a4765; border-radius: 13px; color: white; background: #0b2842; box-shadow: 0 30px 100px rgba(0,0,0,.65); }
+.certificate-dialog::backdrop { background: rgba(4,6,12,.82); backdrop-filter: blur(5px); }
+.certificate-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 24px 12px; }
+.certificate-dialog-header h2 { margin: 8px 0 0; font-size: 22px; }
+.certificate-form { display: grid; gap: 10px; padding: 4px 24px 24px; }
+.certificate-course-context { margin: 0 0 4px; color: #aab4c6; font-size: 13px; }
+.certificate-course-context strong { color: #d7edfa; }
+.certificate-form label { margin-top: 5px; color: #e7eaf3; font-size: 13px; font-weight: 600; }
+.certificate-form input,.certificate-form textarea { width: 100%; padding: 11px 12px; border: 1px solid #28608b; border-radius: 7px; color: white; background: #071a2b; outline-color: #91c6e8; }
+.certificate-form textarea { resize: vertical; }
+.certificate-disclaimer { margin: 4px 0 0; color: #aab4c6; font-size: 12px; }
+.certificate-form-actions,.certificate-result-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.certificate-dialog .button { min-height: 38px; padding: 0 15px; border-radius: 7px; font-size: 12px; font-weight: 600; box-shadow: none; }
+.certificate-dialog .button:hover { transform: none; box-shadow: none; }
+.certificate-dialog .button-primary { border-color: rgba(145,198,232,.32); color: #e7f2fa; background: rgba(40,110,163,.42); }
+.certificate-dialog .button-primary:hover { border-color: rgba(145,198,232,.5); background: rgba(40,110,163,.58); }
+.certificate-dialog .button-outline { border-color: rgba(145,198,232,.22); color: #c1d0dc; background: rgba(255,255,255,.035); }
+.certificate-dialog .button-outline:hover { border-color: rgba(145,198,232,.38); color: white; background: rgba(255,255,255,.08); }
+.certificate-dialog .button:disabled { opacity: .58; }
+.certificate-result { padding: 0 24px 22px; }
+.certificate-download-status { margin: 0; color: #d7edfa; font-size: 12px; }
+.certificate-download-status.is-error { color: #f0a9a4; }
+.certificate-success { margin-bottom: 14px; color: #b8d9bf; font-size: 13px; text-align: center; }
+.certificate-preview-frame { width: 100%; aspect-ratio: 297 / 210; display: block; border: 1px solid #1a4765; border-radius: 6px; background: white; }
+.certificate-result-actions { margin-top: 16px; }
+.certificate-result > .certificate-disclaimer { text-align: right; }
+[hidden] { display: none !important; }
 
 @media (max-width: 1050px) {
     .nav-wrap { gap: 15px; }

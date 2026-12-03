@@ -68,7 +68,10 @@
             </div>
             <div class="card-bottom course-bottom">
                 <span class="membership-label">Con Membresía <strong>ID</strong></span>
-                <a class="button button-small button-primary" href="mailto:hola@integridad.pe?subject={{ rawurlencode('Información del curso: '.$item->title) }}">Ver curso <span aria-hidden="true">→</span></a>
+                <div class="course-actions">
+                    <a class="button button-small button-primary" href="mailto:hola@integridad.pe?subject={{ rawurlencode('Información del curso: '.$item->title) }}">Ver curso <span aria-hidden="true">→</span></a>
+                    <button class="button button-small button-outline js-simulate-certificate" type="button" data-course-title="{{ $item->title }}" data-course-category="{{ $item->category }}">Simular certificado</button>
+                </div>
             </div>
         @endif
     </div>

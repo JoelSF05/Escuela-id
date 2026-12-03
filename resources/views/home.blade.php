@@ -180,5 +180,39 @@
         <div class="video-dialog-header"><strong class="video-dialog-title"></strong><button class="video-close" type="button" aria-label="Cerrar video">×</button></div>
         <div class="video-frame"></div>
     </dialog>
+
+    <dialog class="certificate-dialog" aria-labelledby="certificate-dialog-title">
+        <div class="certificate-dialog-header">
+            <div>
+                <span class="section-kicker">SIMULACIÓN</span>
+                <h2 id="certificate-dialog-title">Generar certificado</h2>
+            </div>
+            <button class="video-close certificate-close" type="button" aria-label="Cerrar">×</button>
+        </div>
+        <form class="certificate-form" action="{{ route('certificates.simulation') }}" method="POST">
+            @csrf
+            <input type="hidden" name="course_title">
+            <p class="certificate-course-context">Curso: <strong class="certificate-course-name"></strong></p>
+            <label for="certificate-recipient">Nombre de la persona</label>
+            <input id="certificate-recipient" name="recipient" type="text" maxlength="120" autocomplete="name" required>
+            <label for="certificate-reason">Motivo del certificado</label>
+            <textarea id="certificate-reason" name="reason" rows="4" maxlength="400" required></textarea>
+            <p class="certificate-disclaimer">Esta es una simulación. El certificado no tiene validez oficial.</p>
+            <p class="certificate-download-status" role="status" aria-live="polite" hidden></p>
+            <div class="certificate-form-actions">
+                <button class="button button-outline certificate-cancel" type="button">Cancelar</button>
+                <button class="button button-primary certificate-submit" type="submit">Generar vista previa</button>
+            </div>
+        </form>
+        <section class="certificate-result" aria-live="polite" hidden>
+            <p class="certificate-success">Revisa la vista previa. Cuando esté lista, puedes descargar el certificado.</p>
+            <iframe class="certificate-preview-frame" title="Vista previa del certificado PDF"></iframe>
+            <div class="certificate-result-actions">
+                <button class="button button-outline certificate-edit" type="button">Editar datos</button>
+                <button class="button button-primary certificate-download" type="button">Descargar certificado PDF</button>
+            </div>
+            <p class="certificate-disclaimer">Documento de simulación, sin validez oficial.</p>
+        </section>
+    </dialog>
 </body>
 </html>

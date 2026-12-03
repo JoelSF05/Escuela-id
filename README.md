@@ -18,6 +18,7 @@ Prototipo de una plataforma educativa para presentar talleres, webinars y cursos
 | Vistas | Blade |
 | Interfaz | HTML, CSS y JavaScript nativo |
 | Datos de muestra | Arreglos PHP en `config/learning.php` |
+| Certificados | Dompdf para generar archivos PDF |
 | Dependencias | Composer |
 | Comandos de aplicación | Laravel Artisan |
 | Pruebas | PHPUnit mediante `php artisan test` |
@@ -33,6 +34,7 @@ No se requiere Node.js, npm, Vite ni `node_modules`.
 - Filtros de categoría para talleres y cursos que actualizan las tarjetas sin recargar la página.
 - Galería de siete webinars. Las miniaturas se obtienen a partir de sus enlaces de YouTube y la reproducción se abre en una ventana dentro del sitio.
 - Catálogo de cursos con categoría, nivel, duración, valoración y acceso con Membresía ID.
+- Simulación de certificados por curso: permite ingresar el nombre y motivo y descargar un certificado PDF, sin validez oficial.
 - Navegación móvil con menú desplegable y búsqueda adaptable.
 - Accesos de inicio de sesión, registro y “Ser instructor” deshabilitados como indicadores de funciones futuras.
 

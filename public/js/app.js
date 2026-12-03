@@ -101,3 +101,133 @@ videoDialog?.addEventListener('close', () => videoFrame.replaceChildren());
 videoDialog?.addEventListener('click', (event) => {
     if (event.target === videoDialog) videoDialog.close();
 });
+
+const certificateDialog = document.querySelector('.certificate-dialog');
+const certificateForm = document.querySelector('.certificate-form');
+const certificateResult = document.querySelector('.certificate-result');
+const certificateRecipientInput = certificateForm?.elements.namedItem('recipient');
+const certificateReasonInput = certificateForm?.elements.namedItem('reason');
+const certificateCourseInput = certificateForm?.elements.namedItem('course_title');
+const certificateCourseName = document.querySelector('.certificate-course-name');
+const certificateDownloadStatus = document.querySelector('.certificate-download-status');
+const certificateSubmitButton = document.querySelector('.certificate-submit');
+const certificatePreviewFrame = document.querySelector('.certificate-preview-frame');
+let certificatePdfUrl = null;
+
+const clearCertificatePdf = () => {
+    certificatePreviewFrame?.removeAttribute('src');
+    if (certificatePdfUrl) URL.revokeObjectURL(certificatePdfUrl);
+    certificatePdfUrl = null;
+};
+
+const downloadCertificatePdf = () => {
+    if (!certificatePdfUrl) {
+        certificateDownloadStatus.textContent = 'El PDF no está disponible. Genera el certificado nuevamente.';
+        certificateDownloadStatus.hidden = false;
+        certificateDownloadStatus.classList.add('is-error');
+        return;
+    }
+
+    const link = document.createElement('a');
+    link.href = certificatePdfUrl;
+    link.download = 'certificado-simulacion.pdf';
+    document.body.append(link);
+    link.click();
+    link.remove();
+};
+
+document.querySelectorAll('.js-simulate-certificate').forEach((button) => {
+    button.addEventListener('click', () => {
+        const title = button.dataset.courseTitle || '';
+        const category = button.dataset.courseCategory || '';
+
+        certificateForm?.reset();
+        certificateRecipientInput?.setCustomValidity('');
+        certificateReasonInput?.setCustomValidity('');
+        clearCertificatePdf();
+        if (certificateForm) certificateForm.hidden = false;
+        if (certificateResult) certificateResult.hidden = true;
+        if (certificateCourseName) certificateCourseName.textContent = title;
+        if (certificateCourseInput) certificateCourseInput.value = title;
+        if (certificateDownloadStatus) {
+            certificateDownloadStatus.hidden = true;
+            certificateDownloadStatus.textContent = '';
+            certificateDownloadStatus.classList.remove('is-error');
+        }
+        if (certificateReasonInput) {
+            certificateReasonInput.value = `por fortalecer sus conocimientos en el área de ${category} y aplicar estos aprendizajes a su comunidad.`;
+        }
+
+        certificateDialog?.showModal();
+        certificateRecipientInput?.focus();
+    });
+});
+
+certificateForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const recipient = certificateRecipientInput.value.trim();
+    const reason = certificateReasonInput.value.trim();
+    certificateRecipientInput.setCustomValidity(recipient ? '' : 'Ingresa el nombre de la persona.');
+    certificateReasonInput.setCustomValidity(reason ? '' : 'Ingresa el motivo del certificado.');
+
+    if (!certificateForm.reportValidity()) return;
+
+    certificateSubmitButton.disabled = true;
+    certificateDownloadStatus.hidden = false;
+    certificateDownloadStatus.textContent = 'Generando el PDF…';
+    certificateDownloadStatus.classList.remove('is-error');
+
+    try {
+        const response = await fetch(certificateForm.action, {
+            method: 'POST',
+            body: new FormData(certificateForm),
+            headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) {
+            const contentType = response.headers.get('content-type') || '';
+            const message = contentType.includes('application/json')
+                ? (await response.json()).message
+                : null;
+
+            throw new Error(message || `No se pudo generar el PDF (HTTP ${response.status}).`);
+        }
+
+        const pdf = await response.blob();
+        if (pdf.type !== 'application/pdf') {
+            throw new Error('El servidor no devolvió un archivo PDF válido.');
+        }
+
+        certificatePdfUrl = URL.createObjectURL(pdf);
+        certificatePreviewFrame.src = `${certificatePdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`;
+        certificateForm.hidden = true;
+        certificateResult.hidden = false;
+        document.querySelector('.certificate-download').focus();
+    } catch (error) {
+        console.error('No se pudo generar el certificado PDF.', error);
+        certificateDownloadStatus.textContent = error instanceof Error
+            ? error.message
+            : 'No se pudo generar el PDF. Inténtalo nuevamente.';
+        certificateDownloadStatus.classList.add('is-error');
+    } finally {
+        certificateSubmitButton.disabled = false;
+    }
+});
+
+certificateRecipientInput?.addEventListener('input', () => certificateRecipientInput.setCustomValidity(''));
+certificateReasonInput?.addEventListener('input', () => certificateReasonInput.setCustomValidity(''));
+
+document.querySelector('.certificate-close')?.addEventListener('click', () => certificateDialog.close());
+document.querySelector('.certificate-cancel')?.addEventListener('click', () => certificateDialog.close());
+document.querySelector('.certificate-edit')?.addEventListener('click', () => {
+    clearCertificatePdf();
+    certificateResult.hidden = true;
+    certificateForm.hidden = false;
+    certificateRecipientInput.focus();
+});
+document.querySelector('.certificate-download')?.addEventListener('click', downloadCertificatePdf);
+certificateDialog?.addEventListener('close', clearCertificatePdf);
+certificateDialog?.addEventListener('click', (event) => {
+    if (event.target === certificateDialog) certificateDialog.close();
+});

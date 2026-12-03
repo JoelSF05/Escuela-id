@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="1900" viewBox="0 0 430 1900">
+  <g fill="none" stroke="#91c6e8" stroke-linecap="round" stroke-linejoin="round">
+    <g opacity=".17" stroke-width="4">
+      <circle cx="215" cy="210" r="118"/><circle cx="215" cy="210" r="144"/>
+      <circle cx="215" cy="555" r="96"/><circle cx="215" cy="555" r="122"/>
+      <circle cx="215" cy="1010" r="146"/><circle cx="215" cy="1010" r="172"/>
+      <circle cx="215" cy="1665" r="152"/><circle cx="215" cy="1665" r="178"/>
+      <path d="M25 390h90m200 0h90M25 825h90m200 0h90M25 1235h90m200 0h90"/>
+      <path d="M42 183 215 10l173 173M42 1717l173 173 173-173"/>
+    </g>
+    <g opacity=".2" stroke-width="5">
+      <path d="M137 610h156a18 18 0 0 1 18 18v54a18 18 0 0 1-18 18h-55l-35 31v-31h-66a18 18 0 0 1-18-18v-54a18 18 0 0 1 18-18z"/>
+      <path d="M167 648h96m-96 25h64"/>
+      <path d="M96 910c48-35 93-31 119 0 26-31 71-35 119 0v92c-48-28-93-25-119 7-26-32-71-35-119-7zM215 910v99m-95-74c34-20 62-18 83-1m107 1c-34-20-62-18-83-1"/>
+      <path d="M142 1295h146v110H142zM163 1275h104m-83-21h62"/>
+      <path d="m166 1351 28 27 68-72"/>
+    </g>
+    <g opacity=".24" stroke-width="4">
+      <circle cx="169" cy="350" r="10"/><circle cx="261" cy="350" r="10"/>
+      <path d="M132 417c0-35 15-52 37-52s37 17 37 52m18 0c0-35 15-52 37-52s37 17 37 52"/>
+      <circle cx="162" cy="760" r="9"/><circle cx="268" cy="760" r="9"/><circle cx="215" cy="825" r="9"/>
+      <path d="m170 766 36 48m54-48-36 48m-53-6h88"/>
+      <circle cx="215" cy="1525" r="30"/><path d="m201 1525 10 11 20-24"/>
+      <circle cx="145" cy="1525" r="5"/><circle cx="285" cy="1525" r="5"/>
+      <path d="M150 1545h130"/>
+    </g>
+  </g>
+  <g fill="#91c6e8" opacity=".24">
+    <circle cx="76" cy="470" r="5"/><circle cx="104" cy="470" r="5"/><circle cx="132" cy="470" r="5"/>
+    <circle cx="298" cy="470" r="5"/><circle cx="326" cy="470" r="5"/><circle cx="354" cy="470" r="5"/>
+    <circle cx="76" cy="1160" r="5"/><circle cx="104" cy="1160" r="5"/><circle cx="132" cy="1160" r="5"/>
+    <circle cx="298" cy="1160" r="5"/><circle cx="326" cy="1160" r="5"/><circle cx="354" cy="1160" r="5"/>
+  </g>
+  <g fill="#c4a765" opacity=".55">
+    <circle cx="92" cy="545" r="5"/><circle cx="338" cy="545" r="5"/>
+    <circle cx="92" cy="1205" r="5"/><circle cx="338" cy="1205" r="5"/>
+    <path d="m215 475 6 6-6 6-6-6z"/><path d="m215 1170 6 6-6 6-6-6z"/>
+  </g>
+</svg>
