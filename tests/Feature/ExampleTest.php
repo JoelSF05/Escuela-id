@@ -49,6 +49,19 @@ class ExampleTest extends TestCase
         $this->assertStringNotContainsString('S/.', $content);
     }
 
+    public function test_email_actions_are_inactive_until_contact_flows_are_available(): void
+    {
+        $content = (string) $this->get('/')
+            ->assertOk()
+            ->getContent();
+
+        $this->assertStringNotContainsString('mailto:', $content);
+        $this->assertSame(3, substr_count($content, 'disabled title="Inscripciones próximamente"'));
+        $this->assertSame(3, substr_count($content, 'disabled title="Información del curso próximamente"'));
+        $this->assertStringContainsString('<span class="footer-contact">hola@integridad.pe</span>', $content);
+        $this->assertStringContainsString('<span>Términos de servicio</span>', $content);
+    }
+
     public function test_course_cards_offer_a_certificate_simulation_with_course_details(): void
     {
         $this->get('/')

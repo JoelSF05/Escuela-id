@@ -167,13 +167,13 @@
             <div class="footer-brand">
                 <a class="brand" href="{{ route('home') }}"><img class="brand-logo" src="{{ asset('images/integridad-logo.png') }}" alt=""><span class="brand-name">Escuela de<br><strong>Liderazgo</strong></span></a>
                 <p>Aprendizaje para una ciudadanía informada y una democracia íntegra.</p>
-                <a class="footer-contact" href="mailto:hola@integridad.pe">hola@integridad.pe</a><span class="footer-contact">Lima, Perú</span>
+                <span class="footer-contact">hola@integridad.pe</span><span class="footer-contact">Lima, Perú</span>
             </div>
             <div><h3>CATEGORÍAS</h3><a href="#talleres">Gobierno y políticas públicas</a><a href="#cursos">Derecho y ciencias políticas</a><a href="#cursos">Inteligencia artificial</a><a href="#cursos">Liderazgo y ciudadanía</a></div>
             <div><h3>ESPECIALIDADES</h3><a href="#cursos">Integridad pública</a><a href="#cursos">Ciudadanía democrática</a><a href="#cursos">Innovación responsable</a><a href="#webinars">Webinars y conversatorios</a></div>
             <div class="footer-accreditation"><h3>APRENDIZAJE Y CONSTANCIAS</h3><div class="verification-card"><div class="qr-placeholder" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></div><div><strong>Constancia digital</strong><small>Verificación de participación</small></div></div><div class="footer-year"><span>✦</span><div><strong>Formación ciudadana</strong><small>Programas y contenidos 2026</small></div></div><small class="disclaimer">La constancia acredita participación; no equivale a un título oficial.</small></div>
         </div>
-        <div class="container footer-bottom"><span>© {{ date('Y') }} Escuela de Liderazgo. Todos los derechos reservados.</span><a href="mailto:hola@integridad.pe?subject=Responsabilidad%20social">Responsabilidad social</a><div><a href="mailto:hola@integridad.pe?subject=T%C3%A9rminos%20de%20servicio">Términos de servicio</a><a href="mailto:hola@integridad.pe?subject=Privacidad">Privacidad</a><a href="mailto:hola@integridad.pe?subject=Libro%20de%20reclamaciones">Libro de reclamaciones</a></div><a class="back-top" href="#inicio" aria-label="Volver arriba">↑</a></div>
+        <div class="container footer-bottom"><span>© {{ date('Y') }} Equipo de Sistemas TI. Todos los derechos reservados.</span><span>Responsabilidad social</span><div><span>Términos de servicio</span><span>Privacidad</span><span>Libro de reclamaciones</span></div><a class="back-top" href="#inicio" aria-label="Volver arriba">↑</a></div>
     </footer>
 
     <dialog class="video-dialog" aria-label="Reproductor de webinar">

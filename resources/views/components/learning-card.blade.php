@@ -54,7 +54,7 @@
             </div>
             <div class="card-bottom workshop-bottom">
                 <span class="seat-count">{{ number_format($item->enrolled_count) }} inscritos · {{ max(0, ($item->capacity ?? 0) - $item->enrolled_count) }} cupos libres</span>
-                <a class="button button-small button-primary" href="mailto:hola@integridad.pe?subject={{ rawurlencode('Inscripción: '.$item->title) }}">Inscripción gratuita <span aria-hidden="true">→</span></a>
+                <button class="button button-small button-primary" type="button" disabled title="Inscripciones próximamente">Inscripción gratuita <span aria-hidden="true">→</span></button>
             </div>
         @elseif ($type === 'webinar')
             <div class="card-bottom">
@@ -69,7 +69,7 @@
             <div class="card-bottom course-bottom">
                 <span class="membership-label">Con Membresía <strong>ID</strong></span>
                 <div class="course-actions">
-                    <a class="button button-small button-primary" href="mailto:hola@integridad.pe?subject={{ rawurlencode('Información del curso: '.$item->title) }}">Ver curso <span aria-hidden="true">→</span></a>
+                    <button class="button button-small button-primary" type="button" disabled title="Información del curso próximamente">Ver curso <span aria-hidden="true">→</span></button>
                     <button class="button button-small button-outline js-simulate-certificate" type="button" data-course-title="{{ $item->title }}" data-course-category="{{ $item->category }}">Simular certificado</button>
                 </div>
             </div>
