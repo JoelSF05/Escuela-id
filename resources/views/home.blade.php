@@ -216,7 +216,7 @@
             <input type="hidden" name="course_title">
             <p class="certificate-course-context">Curso: <strong class="certificate-course-name"></strong></p>
             <label for="certificate-recipient">Nombre de la persona</label>
-            <input id="certificate-recipient" name="recipient" type="text" maxlength="120" autocomplete="name" required>
+            <input id="certificate-recipient" name="recipient" type="text" maxlength="120" value="{{ old('recipient', auth('web')->check() ? auth('web')->user()->name : '') }}" {{ auth('web')->check() ? 'readonly' : '' }} autocomplete="name" required>
             <label for="certificate-reason">Motivo del certificado</label>
             <textarea id="certificate-reason" name="reason" rows="4" maxlength="400" required></textarea>
             <p class="certificate-disclaimer">Esta es una simulación. El certificado no tiene validez oficial.</p>
