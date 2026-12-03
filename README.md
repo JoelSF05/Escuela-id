@@ -7,7 +7,7 @@ Prototipo de una plataforma educativa para presentar talleres, webinars y cursos
 - **Tipo:** sitio web educativo de presentación.
 - **Estado:** prototipo con datos de muestra; no es un LMS completo.
 - **Contenido:** talleres en vivo, grabaciones de webinars y cursos especializados.
-- **Persistencia:** no utiliza base de datos, migraciones ni seeders. El catálogo se carga desde un archivo PHP de configuración.
+- **Persistencia:** el catálogo es de muestra; las cuentas de usuarios y administradores se guardan en MySQL.
 - **Despliegue previsto:** alojamiento PHP en cPanel.
 
 ## Tecnologías y herramientas
@@ -35,6 +35,8 @@ No se requiere Node.js, npm, Vite ni `node_modules`.
 - Galería de siete webinars. Las miniaturas se obtienen a partir de sus enlaces de YouTube y la reproducción se abre en una ventana dentro del sitio.
 - Catálogo de cursos con categoría, nivel, duración, valoración y acceso con Membresía ID.
 - Simulación de certificados por curso: permite ingresar el nombre y motivo y descargar un certificado PDF, sin validez oficial.
+- Registro con nombre, contraseña y fecha de nacimiento; las cuentas esperan aprobación administrativa.
+- Accesos y tablas separados para usuarios y administradores; cada usuario aprobado puede consultar su ID Card.
 - Navegación móvil con menú desplegable y búsqueda adaptable.
 - Accesos de inicio de sesión, registro y “Ser instructor” deshabilitados como indicadores de funciones futuras.
 
@@ -44,10 +46,22 @@ Las inscripciones, pagos, cuentas de usuario, administración del catálogo y en
 
 La interfaz combina fondos oscuros con azul cerúleo (`#1B6CA8`), azul medio (`#286EA3`), azul marino (`#0E3B66`) y blanco. El escudo de la escuela se sirve desde `public/images/integridad-logo.png` y se usa también como favicon.
 
+## Base de datos de cuentas
+
+En phpMyAdmin, selecciona la base creada en cPanel e importa `database/cpanel-auth-schema.sql`. La aplicación necesita conexión MySQL configurada en `.env` con `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD`.
+
+La tabla `users` almacena nombre, hash de contraseña, fecha de nacimiento y estado de aprobación. `admins` almacena usuario y hash. No guardes contraseñas en texto plano. Para crear el primer administrador, genera un hash bcrypt en un entorno PHP de confianza y luego inserta el usuario y el hash en `admins` desde phpMyAdmin.
+
+También se incluye una migración Laravel equivalente para entornos donde se pueda ejecutar `php artisan migrate`. Si importas el esquema SQL desde phpMyAdmin, no ejecutes esa migración sobre las mismas tablas.
+
 ## Estructura principal
 
 ```text
 app/Http/Controllers/HomeController.php       Controlador de la página principal
+app/Http/Controllers/AdminDashboardController.php
+app/Models/User.php                           Cuentas con revisión e ID Card
+app/Models/Admin.php                          Cuentas de administración
+database/cpanel-auth-schema.sql               Esquema para importar desde phpMyAdmin
 config/learning.php                          Categorías y datos de muestra
 public/css/app.css                            Estilos responsivos
 public/js/app.js                              Filtros, navegación móvil y reproductor
@@ -100,21 +114,22 @@ Abre `http://127.0.0.1:8000`. El CSS, JavaScript e imágenes locales se sirven d
 
 1. Configura el dominio o subdominio con PHP 8.3 o superior y habilita HTTPS.
 2. Mantén el código Laravel fuera de `public_html` y configura la raíz web para que apunte a la carpeta `public/` del proyecto.
-3. Si cPanel ofrece Terminal y Composer, ejecuta desde la carpeta del proyecto:
+3. Crea la base y el usuario MySQL desde cPanel, asígnale permisos y configura sus credenciales en `.env`. En phpMyAdmin, importa `database/cpanel-auth-schema.sql`.
+4. Si cPanel ofrece Terminal y Composer, ejecuta desde la carpeta del proyecto:
 
    ```sh
    composer install --no-dev --optimize-autoloader
    ```
 
    Si el hosting no ofrece Composer, prepara `vendor/` en un entorno compatible y súbelo junto con el proyecto.
-4. Copia `.env.example` como `.env` en el servidor. Configura la URL pública en `APP_URL`, mantén `APP_ENV=production` y `APP_DEBUG=false`, y genera una clave única con:
+5. Copia `.env.example` como `.env` en el servidor. Configura la URL pública en `APP_URL`, los datos MySQL en `DB_*`, mantén `APP_ENV=production` y `APP_DEBUG=false`, y genera una clave única con:
 
    ```sh
    php artisan key:generate --force
    ```
 
-5. Asegúrate de que `storage/` y `bootstrap/cache/` tengan permisos de escritura para PHP.
-6. Prepara las cachés de producción:
+6. Asegúrate de que `storage/` y `bootstrap/cache/` tengan permisos de escritura para PHP.
+7. Prepara las cachés de producción:
 
    ```sh
    php artisan optimize:clear
@@ -123,7 +138,7 @@ Abre `http://127.0.0.1:8000`. El CSS, JavaScript e imágenes locales se sirven d
    php artisan view:cache
    ```
 
-No subas `.env`, `.env.local` ni `.git/` al repositorio público. No copies el proyecto completo dentro de `public_html`; solo la carpeta `public/` debe ser accesible desde la web. Esta versión no necesita configuración de base de datos.
+No subas `.env`, `.env.local` ni `.git/` al repositorio público. No copies el proyecto completo dentro de `public_html`; solo la carpeta `public/` debe ser accesible desde la web. Conserva una copia segura de las credenciales de administrador y no reutilices contraseñas expuestas en chats.
 
 ## Validación
 

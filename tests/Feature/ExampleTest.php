@@ -170,12 +170,24 @@ class ExampleTest extends TestCase
             ->assertSee('<a class="button button-outline button-small" href="#talleres">Calendario</a>', false)
             ->assertSee('<a class="button button-outline button-small nav-webinars" href="'.route('home').'#webinars">Webinars</a>', false)
             ->assertSee('alt="Escudo de Escuela de Liderazgo"', false)
-            ->assertSee('<button class="login-link" type="button" disabled', false)
-            ->assertSee('<button class="button button-primary button-small" type="button" disabled', false);
+            ->assertSee('data-auth-open="login"', false)
+            ->assertSee('data-auth-open="register"', false)
+            ->assertSee('Panel de administración')
+            ->assertSee('class="button button-primary footer-admin-link"', false)
+            ->assertSee('name="birth_date"', false);
 
         $content = (string) $response->getContent();
 
         $this->assertSame(2, substr_count($content, 'href="#inicio">Inicio</a>'));
         $this->assertSame(2, substr_count($content, '<button class="button button-outline button-small" type="button" disabled>Ser instructor</button>'));
+        $adminLinkPosition = strpos($content, 'Panel de administración');
+        $footerBottomPosition = strpos($content, 'class="container footer-bottom"');
+
+        $this->assertNotFalse($adminLinkPosition);
+        $this->assertNotFalse($footerBottomPosition);
+        $this->assertLessThan(
+            $footerBottomPosition,
+            $adminLinkPosition,
+        );
     }
 }

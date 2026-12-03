@@ -102,6 +102,70 @@ videoDialog?.addEventListener('click', (event) => {
     if (event.target === videoDialog) videoDialog.close();
 });
 
+const authDialog = document.querySelector('.auth-dialog');
+const authTabs = document.querySelectorAll('[data-auth-tab]');
+const authPanels = document.querySelectorAll('[data-auth-panel]');
+const authSuccess = document.querySelector('[data-auth-success]');
+const idCardDialog = document.querySelector('.id-card-dialog');
+
+const setAuthMode = (mode) => {
+    authTabs.forEach((tab) => {
+        const selected = tab.dataset.authTab === mode;
+        tab.setAttribute('aria-selected', String(selected));
+    });
+
+    authPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.authPanel !== mode;
+    });
+
+    if (authSuccess) authSuccess.hidden = true;
+    authDialog?.querySelector('.auth-tabs')?.removeAttribute('hidden');
+};
+
+document.querySelectorAll('[data-auth-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+        mobileMenu.hidden = true;
+        menuButton?.setAttribute('aria-expanded', 'false');
+        menuButton?.setAttribute('aria-label', 'Abrir menú de navegación');
+        setAuthMode(button.dataset.authOpen || 'login');
+        authDialog?.showModal();
+    });
+});
+
+authTabs.forEach((tab) => {
+    tab.addEventListener('click', () => setAuthMode(tab.dataset.authTab || 'login'));
+});
+
+document.querySelector('.auth-close')?.addEventListener('click', () => authDialog.close());
+authDialog?.addEventListener('click', (event) => {
+    if (event.target === authDialog) authDialog.close();
+});
+
+document.querySelectorAll('[data-id-card-open]').forEach((button) => {
+    button.addEventListener('click', () => idCardDialog?.showModal());
+});
+
+document.querySelector('.id-card-close')?.addEventListener('click', () => idCardDialog?.close());
+idCardDialog?.addEventListener('click', (event) => {
+    if (event.target === idCardDialog) idCardDialog.close();
+});
+
+if (idCardDialog?.dataset.idCardAutoOpen === 'true') {
+    idCardDialog.showModal();
+}
+
+if (authDialog?.dataset.authRegistrationSuccess === 'true') {
+    authPanels.forEach((panel) => { panel.hidden = true; });
+    authTabs.forEach((tab) => tab.setAttribute('aria-selected', 'false'));
+    authDialog.querySelector('.auth-tabs')?.setAttribute('hidden', '');
+    authDialog.showModal();
+} else if (authDialog?.dataset.authErrors === 'true') {
+    setAuthMode(authDialog.dataset.authStart || 'login');
+    authDialog.showModal();
+} else {
+    authPanels.forEach((panel) => { panel.hidden = true; });
+}
+
 const certificateDialog = document.querySelector('.certificate-dialog');
 const certificateForm = document.querySelector('.certificate-form');
 const certificateResult = document.querySelector('.certificate-result');
